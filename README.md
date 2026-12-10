@@ -53,15 +53,21 @@ These are initial integration targets, not fixed role assignments or permanent d
 
 ## 🗺️ Roadmap
 
-1. Research agent CLIs, orchestration tools, and existing delegation approaches.
-2. Define agent profiles, capability evidence, task specifications, and execution records.
-3. Build repeatable diagnostics and onboarding for the initial agents.
-4. Implement a minimal delegation workflow with isolated workers and independent validation.
-5. Add evidence-based agent selection, parallel comparisons, and further integrations.
+0. **Charter**: vision, scope, architecture boundaries, and principles.
+1. **Research**: agent CLIs, runtimes, decision models, and existing delegation approaches.
+2. **Architecture & contracts**: agent profiles, capability evidence, task specifications, policies, and execution records.
+3. **Execution baseline**: discovery, bounded and isolated execution, and smoke checks for the initial agents.
+4. **Diagnostics & profiles**: repeatable diagnostics and evidence-based capability profiles.
+5. **Delegation MVP**: end-to-end delegation with isolated workers and independent verification.
+6. **Comparison & decision models**: parallel comparisons, adjudication, and optional model-based routing.
+7. **Onboarding & learning**: automated onboarding of new agents and history-informed suggestions.
+8. **Public release readiness**.
+
+Phase objectives and exit criteria are defined in the [Project Charter](docs/charter.md). Proposed defaults, assumptions, open questions, and risks are tracked in the [Decision Register](docs/decision-register.md).
 
 ## 📌 Project status
 
-**Early-stage design and experimentation.** The architecture and implementation are still evolving. The capabilities above are planned; they are not claims about features already delivered.
+**Phase 0 (charter), awaiting review.** The architecture and implementation are still evolving. The capabilities above are planned; they are not claims about features already delivered.
 
 ## 📄 License
 

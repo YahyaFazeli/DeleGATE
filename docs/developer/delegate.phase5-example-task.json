@@ -1,0 +1,62 @@
+{
+  "schema_version": "delegate.task_spec.v1",
+  "client_request_id": "req-syn-phase5-example-001",
+  "submitted_by": "human",
+  "repo_root_id": "repo_synthetic_example",
+  "base_rev": "0000000000000000000000000000000000000000",
+  "objective": "SCENARIO=success_write WRITE_FILE=pkg/fix.txt Implement synthetic fix and run independent review",
+  "strategy": "implement_review",
+  "requested_tier": "T1_WORKSPACE_WRITE",
+  "hermetic_extensions": true,
+  "spawning_allowed": false,
+  "pins": {
+    "schema_version": "delegate.manual_pin_override.v1",
+    "scope": "task",
+    "pinned_agent_id": "mock",
+    "pinned_model": "mock-v1"
+  },
+  "budget": {
+    "max_wall_sec": 120,
+    "max_workers": 2,
+    "max_usd": null
+  },
+  "stages": [
+    {
+      "stage_id": "stg_impl",
+      "stage_kind": "implement",
+      "depends_on": [],
+      "instructions": "SCENARIO=success_write WRITE_FILE=pkg/fix.txt",
+      "acceptance_checks": [
+        {
+          "id": "verify_file",
+          "command": "test -f pkg/fix.txt",
+          "timeout_sec": 15
+        }
+      ],
+      "subtasks": [
+        {
+          "subtask_id": "sub_impl",
+          "allowed_write_globs": ["pkg/*.txt"],
+          "read_globs": ["**"]
+        }
+      ],
+      "effort_escalation": {
+        "enabled": true,
+        "ladder": ["low", "medium"],
+        "max_escalations": 1
+      }
+    },
+    {
+      "stage_id": "stg_review",
+      "stage_kind": "review",
+      "depends_on": ["stg_impl"],
+      "instructions": "SCENARIO=success_write Inspect diff and objective check outputs. Reporting only.",
+      "acceptance_checks": [],
+      "independence_from_stages": ["stg_impl"],
+      "stage_pins": {
+        "requested_tier": "T0_READ_ONLY",
+        "pinned_model": "mock-reviewer"
+      }
+    }
+  ]
+}

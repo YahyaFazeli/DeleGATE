@@ -1,0 +1,57 @@
+{
+  "schema_version": "delegate.config.v1",
+  "default_tier": "T0_READ_ONLY",
+  "max_allowed_tier": "T1_WORKSPACE_WRITE",
+  "runtime": {
+    "default_id": "direct_subprocess",
+    "herdr_binary": "hc",
+    "max_sync_sec": 600
+  },
+  "isolation": {
+    "provider": "bwrap_none",
+    "fail_closed": true,
+    "container_image": "redis:7.2-alpine",
+    "cpu_limit": "1.0",
+    "memory_limit": "512m",
+    "pids_limit": 64,
+    "allowed_network_modes": [
+      "none"
+    ]
+  },
+  "worker": {
+    "hermetic_extensions": true,
+    "spawning_allowed": false,
+    "max_concurrent": 4,
+    "excluded_secrets": [
+      ".env*",
+      "**/.env*",
+      "**/*.pem",
+      "**/*.key"
+    ],
+    "max_output_bytes": 2097152
+  },
+  "timeouts": {
+    "idle_timeout_sec": 180,
+    "wall_timeout_sec": 900,
+    "grace_kill_sec": 5
+  },
+  "quota": {
+    "oauth_max_concurrent": 2,
+    "api_key_max_concurrent": 4,
+    "cooldown_seconds": 30
+  },
+  "paths": {
+    "data_dir": "/tmp/delegate-example-data",
+    "state_dir": "/tmp/delegate-example-state"
+  },
+  "retention": {
+    "raw_transcripts_days": 90,
+    "partial_worktrees_days": 7
+  },
+  "env_allowlist": [
+    "PATH",
+    "LANG",
+    "LC_ALL",
+    "TERM"
+  ]
+}
